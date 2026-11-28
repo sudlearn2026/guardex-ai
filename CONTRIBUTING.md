@@ -1,99 +1,149 @@
 # Contributing to GuardEx
 
-Thank you for considering contributing to GuardEx! This document provides guidelines for contributing to the project.
+Thank you for your interest in contributing to GuardEx! This guide outlines how you can help improve the project, from reporting bugs to submitting code changes.
+
+---
+
+## Table of Contents
+
+- [Getting Started](#getting-started)
+- [Development Setup](#development-setup)
+- [How to Contribute](#how-to-contribute)
+  - [Reporting Bugs](#reporting-bugs)
+  - [Suggesting Features](#suggesting-features)
+  - [Submitting Pull Requests](#submitting-pull-requests)
+- [Coding Standards](#coding-standards)
+- [Commit Message Guidelines](#commit-message-guidelines)
+- [Review Process](#review-process)
+- [Code of Conduct](#code-of-conduct)
+- [License](#license)
+
+---
 
 ## Getting Started
 
+1. **Fork the repository** on GitHub.
+2. **Clone your fork** locally:
+   ```bash
+   git clone https://github.com/<your-username>/guardex-ai.git
+   cd guardex-ai
+   ```
+3. **Create a new branch** for your work:
+   ```bash
+   git checkout -b <descriptive-branch-name>
+   ```
+   Use a clear name like `fix/typo-readme` or `feat/add-logging`.
+
+---
+
+## Development Setup
+
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.10 or newer
 - Git
 
-### Development Setup
+### Install dependencies
 
 ```bash
-# Clone the repository
-git clone https://github.com/atliq/guardex-ai.git
-cd guardex
-
-# Create a virtual environment
+# Create a virtual environment (recommended)
 python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
-# .venv\Scripts\activate   # Windows
+source .venv/bin/activate   # macOS/Linux
+# .venv\Scripts\activate    # Windows
 
-# Install SDK in development mode with all optional extras
+# Install the project in editable mode with development extras
 pip install -e ".[dev,local]"
-
-# Run SDK tests
-pytest tests/ -v
 ```
+
+Run the test suite to ensure everything is working:
+
+```bash
+pytest -q
+```
+
+---
 
 ## How to Contribute
 
 ### Reporting Bugs
 
-1. Check [existing issues](https://github.com/atliq/guardex-ai/issues) to avoid duplicates
-2. Use the bug report template when creating a new issue
-3. Include: Python version, SDK version, steps to reproduce, expected vs actual behavior
+- Search existing issues to avoid duplicates.
+- Open a new issue using the provided template.
+- Include:
+  - Python version and GuardEx version
+  - Steps to reproduce the bug
+  - Expected vs. actual behavior
+  - Any relevant logs or traceback
 
 ### Suggesting Features
 
-1. Open a GitHub issue with the "feature request" label
-2. Describe the use case and expected behavior
-3. If possible, include example API usage
+- Open an issue with the "feature request" label.
+- Clearly describe the use case, expected behavior, and any design considerations.
+- Attach examples or mock-ups if helpful.
 
 ### Submitting Pull Requests
 
-1. **Fork** the repository and create a feature branch from `main`
-2. **Link** your PR to an existing issue (or create one first for features)
-3. **Write tests** for any new functionality
-4. **Run the test suite** before submitting:
+1. **Make your changes** on the branch you created.
+2. **Run tests** and ensure they pass.
+3. **Format and lint** your code:
    ```bash
-   pytest tests/ -v
+   black .
+   ruff .
    ```
-5. **Follow the code style**: we use `black` for formatting and `ruff` for linting
-6. **Update documentation** if your change affects the public API
-7. **Keep PRs focused** - one feature or fix per PR
+4. **Commit** with a clear, concise message (see guidelines below).
+5. **Push** your branch to your fork:
+   ```bash
+   git push origin <branch-name>
+   ```
+6. **Open a Pull Request** against the `main` branch of the upstream repository.
+   - Fill out the PR template.
+   - Link any related issue using `closes #<issue-number>`.
 
-### Code Style
+---
 
-- **Formatting**: `black` with default settings
-- **Linting**: `ruff` with default settings
-- **Type hints**: Required for all public API functions
-- **Docstrings**: Required for all public classes and methods (Google style)
-- **Tests**: Required for all new features and bug fixes
+## Coding Standards
 
-### Commit Messages
+- **Formatting**: `black` (default settings).
+- **Linting**: `ruff` (default settings).
+- **Type hints**: Required for all public functions and methods.
+- **Docstrings**: Google style, required for all public classes and methods.
+- **Tests**: Add unit tests for new functionality or bug fixes. Aim for high coverage.
 
-- Use clear, descriptive commit messages
-- Start with a verb: "Add", "Fix", "Update", "Remove"
-- Reference issue numbers: "Fix #123: handler tuple unpacking bug"
+---
 
-## Project Structure
+## Commit Message Guidelines
+
+- Use the imperative mood (e.g., `Add support for X`).
+- Keep the subject line ≤ 50 characters.
+- Separate subject from body with a blank line.
+- Explain **what** and **why** in the body if not obvious.
+- Reference issues: `Fix #123` or `Closes #456`.
+
+Example:
 
 ```
-guardex/
-├── guardex/          # Client SDK (pip installable)
-│   ├── guard.py          # Main Guard class
-│   ├── client.py         # HTTP client
-│   ├── policy.py         # Policy configuration
-│   └── ...
-├── tests/                # SDK test suite
-└── docs/                 # Documentation (guides, notebooks, SDK reference)
+Add login endpoint
+
+Implemented the `/login` endpoint with JWT authentication.
+Closes #78
 ```
 
-## Branch Strategy
+---
 
-This project uses **`main`** as the default branch. Open PRs against `main`.
+## Review Process
 
-- Create a topic branch off `main` (e.g. `feat/pii-regex`, `fix/handler-tuple`).
-- Keep PRs small and focused - one feature or fix per PR.
-- Rebase (don't merge) `main` into your branch before requesting review.
+- Maintainers will review your PR and may request changes.
+- Respond promptly to feedback.
+- Once approved, the PR will be merged.
 
-## Security
+---
 
-If you discover a security vulnerability, **do NOT open a public issue**. Please see [SECURITY.md](SECURITY.md) for responsible disclosure instructions.
+## Code of Conduct
+
+Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+---
 
 ## License
 
-By contributing to GuardEx, you agree that your contributions will be licensed under the [Apache License 2.0](LICENSE).
+By contributing, you agree that your contributions will be licensed under the Apache License 2.0, as defined in the `LICENSE` file.
